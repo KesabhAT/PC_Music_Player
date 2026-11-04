@@ -5,6 +5,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="PC_Music_Player.Views.MainWindow2"
         xmlns:vm="using:PC_Music_Player.ViewModels"
+        xmlns:controls="using:PC_Music_Player.Controls"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="PC Music Player 2"
@@ -14,21 +15,26 @@
         <StackPanel Orientation="Vertical">
           <Panel Height="20"></Panel>
           <Button Command="{Binding AddAudioCommand}" HorizontalAlignment="Center" VerticalAlignment="Center"> Add Audio </Button>
-          <ScrollViewer Name="Playlist_Panel">
+          <ScrollViewer Name="Playlist_Panel" Margin="0,8,0,4" 
+            HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
             <ItemsControl ItemsSource="{Binding AudioViewModels}">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
-                  <StackPanel Orientation="Vertical" Margin="10 0"> </StackPanel>
+                  <controls:PlaylistCarouselPanel ActiveIndex="{Binding ActiveAudioIndex}" />
                 </ItemsPanelTemplate>
               </ItemsControl.ItemsPanel>
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:AudioViewModel">
-                  <Border BorderBrush="Black" BorderThickness="2" Background="{Binding Background}">
-                    <StackPanel Orientation="Horizontal"> 
-                      <Button Command="{Binding PlayCommand}" Content=" ▶️ " Padding="0"></Button>
-                      <Label Content="{Binding Label}"></Label>
-                      <Button Command="{Binding RemoveCommand}" Content="❌" Padding="0"></Button>
-                    </StackPanel>
+                  <Border BorderBrush="Black" BorderThickness="2" Background="{Binding Background}"
+                          ClipToBounds="True" ToolTip.Tip="{Binding Label}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="4">
+                      <Button Grid.Column="0" Command="{Binding PlayCommand}" Content=" ▶️ "
+                              Padding="0" VerticalAlignment="Center"></Button>
+                      <TextBlock Grid.Column="1" Text="{Binding Label}"
+                                 VerticalAlignment="Center" HorizontalAlignment="Center" Margin="4,0"></TextBlock>
+                      <Button Grid.Column="2" Command="{Binding RemoveCommand}" Content="❌"
+                              Padding="0" VerticalAlignment="Center"></Button>
+                    </Grid>
                   </Border>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>

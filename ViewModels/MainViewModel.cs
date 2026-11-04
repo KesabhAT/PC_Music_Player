@@ -25,6 +25,9 @@ public partial class MainViewModel : ViewModelBase
     public partial string CurrentAudioTime { get; set; } = "00:00";
 
     [ObservableProperty]
+    public partial int ActiveAudioIndex { get; set; } = -1;
+
+    [ObservableProperty]
     public partial string PlaylistLabel { get; set; } = "Add Audio to show them in the Playlist";
     public ObservableCollection<AudioViewModel> AudioViewModels { get; } = new();
 
@@ -86,6 +89,7 @@ public partial class MainViewModel : ViewModelBase
         UniqueAudioFilePaths.Remove(AudioToRemove.FilePath);
         LLAudio.Remove(AudioToRemove.LLNAudio);
         AudioViewModels.Remove(AudioToRemove);
+        ActiveAudioIndex = PlayingAudio is null ? -1 : AudioViewModels.IndexOf(PlayingAudio);
         if (AudioViewModels.Count == 0)
         {
             PlaylistLabel = "Add Audio to show them in the Playlist";
@@ -136,6 +140,7 @@ public partial class MainViewModel : ViewModelBase
         PlayingAudio?.Background = "Transparent";
         PlayingAudio = AudioViewModel;
         PlayingAudio.Background = "DodgerBlue";
+        ActiveAudioIndex = AudioViewModels.IndexOf(AudioViewModel);
         TotalAudioTime = "/ "+ _audioService.StartOrSwitchAudio(AudioViewModel.FilePath);
         CurrentAudioTime = "00:00";
         AudioSeekPosition = 0;
@@ -223,6 +228,7 @@ public partial class MainViewModel : ViewModelBase
     {
         PlayingAudio?.Background = "Transparent";
         PlayingAudio = null;
+        ActiveAudioIndex = -1;
         CurrentAudioTime = "00:00";
         TotalAudioTime = "/ 00:00";
         AudioSeekPosition = 0;
