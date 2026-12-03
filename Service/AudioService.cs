@@ -48,14 +48,14 @@ public class AudioService : IAudioService
         _lock.EnterWriteLock();
         try
         {
-            Debug.Write("Playing Audio...");
+            //Debug.Write("Playing Audio...");
             if (outputDevice?.PlaybackState == PlaybackState.Playing || outputDevice?.PlaybackState == PlaybackState.Paused)
             {
-                Debug.Write("Stopping Audio");
+                //Debug.Write("Stopping Audio");
                 outputDevice.PlaybackStopped -= OnPlaybackStopped; //the outputDevice.PlaybackStopped event were not occuring in the same thread
                 outputDevice.Stop();
                 DisposeAudioAndFile();
-                Debug.WriteLine("Audio was stopped");
+                //Debug.WriteLine("Audio was stopped");
             }
 
             var extension = Path.GetExtension(AudioFilePath).ToLower();
@@ -112,7 +112,7 @@ public class AudioService : IAudioService
                                     audioFile.TotalTime.Seconds.ToString("00");
 
             outputDevice.Play();
-            Debug.WriteLine("Audio was Played");
+            //Debug.WriteLine("Audio was Played");
             return totalTime;
 
         }
@@ -177,12 +177,11 @@ public class AudioService : IAudioService
 
     private void DisposeAudioAndFile()
     {
-        Debug.Write("Disposing Audio...");
         outputDevice?.Dispose();
         outputDevice = null;
         audioFile?.Dispose();
         audioFile = null;
-        Debug.WriteLine("Audio was disposed");
+        //Debug.WriteLine("Audio was disposed");
     }
 
 }
