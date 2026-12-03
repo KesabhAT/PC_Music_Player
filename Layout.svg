@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1000"
+   height="1000"
+   viewBox="0 0 264.58333 264.58333"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="layout.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="0.71535494"
+     inkscape:cx="477.3854"
+     inkscape:cy="468.99795"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="1920"
+     inkscape:window-y="34"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="mm"
+       originx="0"
+       originy="0"
+       spacingx="0.99999999"
+       spacingy="0.99999999"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#ffffff;stroke:#0044aa;stroke-width:1.60284;stroke-dasharray:none;paint-order:markers fill stroke"
+       id="rect2-3-1"
+       width="74.456528"
+       height="72.127663"
+       x="172.81296"
+       y="50.000008"
+       inkscape:label="Next_Track" />
+    <rect
+       style="fill:#ffffff;stroke:#0044aa;stroke-width:1.60284;stroke-dasharray:none;paint-order:markers fill stroke"
+       id="rect2-3"
+       width="72.127655"
+       height="72.127663"
+       x="22.872345"
+       y="50"
+       inkscape:label="Prev_Track" />
+    <rect
+       style="fill:#ffffff;stroke:#0044aa;stroke-width:1.60284;stroke-dasharray:none;paint-order:markers fill stroke"
+       id="rect2"
+       width="112.19857"
+       height="112.19858"
+       x="78.971634"
+       y="25.957443"
+       inkscape:label="Current_Track" />
+    <text
+       xml:space="preserve"
+       style="font-size:8.46667px;line-height:1;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#000000;stroke-width:0.765;stroke-linejoin:round;stroke-dasharray:1.53, 0.765"
+       x="50.282547"
+       y="71.172234"
+       id="text1"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         style="stroke-width:0.765"
+         x="50.282547"
+         y="71.172234">Item 3</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:8.46667px;line-height:1;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#000000;stroke-width:0.765;stroke-linejoin:round;stroke-dasharray:1.53, 0.765"
+       x="130.28255"
+       y="54.880112"
+       id="text1-0"><tspan
+         sodipodi:role="line"
+         id="tspan1-9"
+         style="stroke-width:0.765"
+         x="130.28255"
+         y="54.880112">Item 4</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:8.46667px;line-height:1;font-family:'DejaVu Sans Mono';-inkscape-font-specification:'DejaVu Sans Mono';text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#000000;stroke-width:0.765;stroke-linejoin:round;stroke-dasharray:1.53, 0.765"
+       x="219.46114"
+       y="66.172234"
+       id="text1-2"><tspan
+         sodipodi:role="line"
+         id="tspan1-6"
+         style="stroke-width:0.765"
+         x="219.46114"
+         y="66.172234">Item 5</tspan></text>
+  </g>
+</svg>
