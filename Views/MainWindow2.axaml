@@ -5,45 +5,79 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="PC_Music_Player.Views.MainWindow2"
         xmlns:vm="using:PC_Music_Player.ViewModels"
+        xmlns:controls="using:PC_Music_Player.Controls"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="PC Music Player 2"
         Width="500"
-        Height="300"
+        Height="400"
         WindowStartupLocation="CenterScreen">
-        <StackPanel Orientation="Vertical">
-          <Panel Height="20"></Panel>
-          <Button Command="{Binding AddAudioCommand}" HorizontalAlignment="Center" VerticalAlignment="Center"> Add Audio </Button>
-          <ScrollViewer Name="Playlist_Panel">
-            <ItemsControl ItemsSource="{Binding AudioViewModels}">
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <StackPanel Orientation="Vertical" Margin="10 0"> </StackPanel>
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:AudioViewModel">
-                  <Border BorderBrush="Black" BorderThickness="2" Background="{Binding Background}">
-                    <StackPanel Orientation="Horizontal"> 
-                      <Button Command="{Binding PlayCommand}" Content=" ▶️ " Padding="0"></Button>
-                      <Label Content="{Binding Label}"></Label>
-                      <Button Command="{Binding RemoveCommand}" Content="❌" Padding="0"></Button>
-                    </StackPanel>
-                  </Border>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </ScrollViewer>
-          <Grid ColumnDefinitions="*, 70, 75" RowDefinitions="Auto">
-              <Slider Name="SeekSlider" Margin="20,0,0,-5" Grid.Row="0" Grid.Column="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding AudioSeekPosition, Mode=TwoWay, Delay=100}" />
-              <Label VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="0" Grid.Column="1" Content="{Binding CurrentAudioTime}"></Label>
-              <Label VerticalAlignment="Center" Grid.Row="0" Grid.Column="2" Content="{Binding TotalAudioTime}"></Label>
-          </Grid>
-          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-            <Button Command="{Binding PreviousCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5" Content="⏮️"></Button>
-            <Button Command="{Binding PlayPauseCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5" Content="⏯️"></Button>
-            <Button Command="{Binding StopCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5" Content="⏹️"></Button>
-            <Button Command="{Binding NextCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5" Content="⏭️"></Button>
-          </StackPanel>
-        </StackPanel>
+	<StackPanel Orientation="Vertical">
+		
+		<DockPanel HorizontalAlignment="Stretch" LastChildFill="False">
+			<Button DockPanel.Dock="Left" Command="{Binding AddAudioCommand}" Margin="10"> Add Audio </Button>
+			<ComboBox DockPanel.Dock="Right" Margin="10"  ItemsSource="{Binding PlayListOptions}" SelectedItem="{Binding SelectedPlayListOption}" />
+		</DockPanel>
+
+		<ItemsControl IsVisible="{Binding Carousel_Playlist_Visibility}" ItemsSource="{Binding AudioViewModels}">
+			<ItemsControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<controls:CarouselPanel ActiveIndex="{Binding ActiveAudioIndex}" />
+				</ItemsPanelTemplate>
+			</ItemsControl.ItemsPanel>
+			<ItemsControl.ItemTemplate>
+				<DataTemplate x:DataType="vm:AudioViewModel">
+					<Border BorderBrush="{Binding Background}" BorderThickness="4" Background="{Binding Background}"
+                        ClipToBounds="True" Cursor="SizeWestEast">
+						<Panel>
+							<Image Source="{Binding tag_AlbumArt}"  Stretch="Uniform"/>
+							<controls:OutlinedText Text="{Binding tag_Title}" FontSize="18"></controls:OutlinedText>
+							<controls:PlayButton Command="{Binding PlayCommand}"
+							        HorizontalAlignment="Center" VerticalAlignment="Center" Radius="30">
+								<Image Source="avares://PC_Music_Player/Assets/play_button.png" Stretch="UniformToFill" />
+							</controls:PlayButton>
+							<Button Command="{Binding RemoveCommand}" Content="❌"
+							        HorizontalAlignment="Right" VerticalAlignment="Top" Padding="0" Cursor="Hand"></Button>
+						</Panel>
+					</Border>
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
+
+		<Panel Height="10"></Panel>
+
+		<controls:ScrollViewerActiveIndex IsVisible="{Binding Playlist_Visibility}" Height="200" ActiveIndex="{Binding ActiveAudioIndex}" VerticalScrollBarVisibility="Visible" >
+			<ItemsControl ItemsSource="{Binding AudioViewModels}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<StackPanel Orientation="Vertical" Margin="10 0" ClipToBounds="True"> </StackPanel>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+				<ItemsControl.ItemTemplate>
+					<DataTemplate x:DataType="vm:AudioViewModel">
+						<Border BorderBrush="Black" BorderThickness="2" Background="{Binding Background}">
+							<StackPanel Orientation="Horizontal">
+								<Button Command="{Binding PlayCommand}" Content=" ▶️ " Padding="0"></Button>
+								<Label Content="{Binding tag_Title}"></Label>
+								<Button Command="{Binding RemoveCommand}" Content="❌" Padding="0"></Button>
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</controls:ScrollViewerActiveIndex>
+
+		<Grid ColumnDefinitions="*, 70, 75" RowDefinitions="Auto">
+			<Slider Name="SeekSlider" Margin="20,0,0,-5" Grid.Row="0" Grid.Column="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding AudioSeekPosition, Mode=TwoWay, Delay=100}" />
+			<Label VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="0" Grid.Column="1" Content="{Binding CurrentAudioTime}"></Label>
+			<Label VerticalAlignment="Center" Grid.Row="0" Grid.Column="2" Content="{Binding TotalAudioTime}"></Label>
+		</Grid>
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+			<Button Command="{Binding PreviousCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5" Content="⏮️"></Button>
+			<Button Command="{Binding PlayPauseCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5" Content="⏯️"></Button>
+			<Button Command="{Binding StopCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5" Content="⏹️"></Button>
+			<Button Command="{Binding NextCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5" Content="⏭️"></Button>
+		</StackPanel>
+
+	</StackPanel>
 </Window>

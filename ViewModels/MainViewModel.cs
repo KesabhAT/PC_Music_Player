@@ -25,6 +25,9 @@ public partial class MainViewModel : ViewModelBase
     public partial string CurrentAudioTime { get; set; } = "00:00";
 
     [ObservableProperty]
+    public partial int ActiveAudioIndex { get; set; } = -1;
+
+    [ObservableProperty]
     public partial string PlaylistLabel { get; set; } = "Add Audio to show them in the Playlist";
     public ObservableCollection<AudioViewModel> AudioViewModels { get; } = new();
 
@@ -86,6 +89,7 @@ public partial class MainViewModel : ViewModelBase
         UniqueAudioFilePaths.Remove(AudioToRemove.FilePath);
         LLAudio.Remove(AudioToRemove.LLNAudio);
         AudioViewModels.Remove(AudioToRemove);
+        ActiveAudioIndex = PlayingAudio is null ? -1 : AudioViewModels.IndexOf(PlayingAudio);
         if (AudioViewModels.Count == 0)
         {
             PlaylistLabel = "Add Audio to show them in the Playlist";
@@ -133,9 +137,10 @@ public partial class MainViewModel : ViewModelBase
 
     private void PlayAudio(AudioViewModel AudioViewModel)
     {
-        PlayingAudio?.Background = "Transparent";
+        PlayingAudio?.Background = "White";
         PlayingAudio = AudioViewModel;
         PlayingAudio.Background = "DodgerBlue";
+        ActiveAudioIndex = AudioViewModels.IndexOf(AudioViewModel);
         TotalAudioTime = "/ "+ _audioService.StartOrSwitchAudio(AudioViewModel.FilePath);
         CurrentAudioTime = "00:00";
         AudioSeekPosition = 0;
@@ -221,8 +226,9 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     public void Stop()
     {
-        PlayingAudio?.Background = "Transparent";
+        PlayingAudio?.Background = "White";
         PlayingAudio = null;
+        ActiveAudioIndex = -1;
         CurrentAudioTime = "00:00";
         TotalAudioTime = "/ 00:00";
         AudioSeekPosition = 0;
@@ -233,4 +239,33 @@ public partial class MainViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial string Greeting { get; set; } = "Welcome to PC Music Player!";
+
+    public ObservableCollection<string> PlayListOptions { get; } = new() { "Carousel", "List"};
+
+    [ObservableProperty]
+    public partial bool Carousel_Playlist_Visibility { get; set; } = true;
+
+    [ObservableProperty]
+    public partial bool Playlist_Visibility { get; set; } = false;
+
+    [ObservableProperty]
+    private string? _selectedPlayListOption="Carousel";
+
+    partial void OnSelectedPlayListOptionChanged(string? value)
+    {
+        if (value is not null)
+        {
+            if(value== "Carousel")
+            {
+                Carousel_Playlist_Visibility = true;
+                Playlist_Visibility = false;
+            }
+            else if (value == "List")
+            {
+                Carousel_Playlist_Visibility = false;
+                Playlist_Visibility = true;
+            }
+        }
+    }
+
 }

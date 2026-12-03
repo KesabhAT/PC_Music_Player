@@ -1,0 +1,6 @@
+{
+    "files.exclude": {
+        "libsndfile_binaries": true,
+        "test_audio_samples": true
+    }
+}
